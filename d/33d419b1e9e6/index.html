@@ -1,0 +1,6 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Дашборд соцсетей</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14181d;color:#e8e8e8;font:16px/1.5 system-ui,sans-serif}p{max-width:34ch;padding:24px}</style></head>
+<body><p id="m">Открываю дашборд…</p><script>(async()=>{const m=document.getElementById('m'),u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+try{const k=location.hash.slice(1);if(!k)throw 0;const key=await crypto.subtle.importKey('raw',u(k),'AES-GCM',false,['decrypt']);
+const b=new Uint8Array(await(await fetch('data.bin?'+Date.now())).arrayBuffer());const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));
+const h=new TextDecoder().decode(t);document.open();document.write(h);document.close()}catch(e){m.textContent='Ссылка неполная или устарела. Откройте её целиком, вместе с частью после знака #, или попросите новую.'}})()</script></body></html>
